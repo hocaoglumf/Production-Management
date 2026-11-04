@@ -77,7 +77,16 @@ def get_alpha_detail_table(data, alpha):
 # --- ÖRNEK KULLANIM ---
 if __name__ == "__main__":
     # Örnek Talep Verisi
-    data = [120, 135, 128, 145, 150, 142, 160, 155, 165, 170]
+    data=[100,
+    120,
+    115,
+    140,
+    135,
+    160,
+    155,
+    175]
+
+    #data = [120, 135, 128, 145, 150, 142, 160, 155, 165, 170]
 
     df_demand_forecasts, df_metrics, best_mse, best_mad, best_ts = optimize_exponential_smoothing(data)
 

@@ -48,37 +48,37 @@ def lingo_text():
 print(lingo_text())
 
 # ------------- PuLP MODELİ -------------
-prob = pulp.LpProblem("Makine_Cizelgeleme", pulp.LpMinimize)
+#prob = pulp.LpProblem("Makine_Cizelgeleme", pulp.LpMinimize)
 
-t = {(i, j): pulp.LpVariable(f"t_{i+1}_{j+1}", lowBound=0)
-     for i in range(n_jobs) for j in range(n_mach)}
-y = {(i, k, j): pulp.LpVariable(f"y_{i+1}_{k+1}_{j+1}", cat="Binary")
-     for j in range(n_mach)
-     for i, k in itertools.combinations(range(n_jobs), 2)}
-cmax = pulp.LpVariable("cmax", lowBound=0)
+#t = {(i, j): pulp.LpVariable(f"t_{i+1}_{j+1}", lowBound=0)
+#     for i in range(n_jobs) for j in range(n_mach)}
+#y = {(i, k, j): pulp.LpVariable(f"y_{i+1}_{k+1}_{j+1}", cat="Binary")
+#     for j in range(n_mach)
+#     for i, k in itertools.combinations(range(n_jobs), 2)}
+#cmax = pulp.LpVariable("cmax", lowBound=0)
 
-prob += cmax
+#prob += cmax
 
 # Aynı makinede iki iş çakışmasın
-for j in range(n_mach):
-    for i, k in itertools.combinations(range(n_jobs), 2):
-        prob += t[i, j] - t[k, j] >= P[k][j] - M * y[i, k, j]
-        prob += t[k, j] - t[i, j] >= P[i][j] - M * (1 - y[i, k, j])
+#for j in range(n_mach):
+#    for i, k in itertools.combinations(range(n_jobs), 2):
+#        prob += t[i, j] - t[k, j] >= P[k][j] - M * y[i, k, j]
+#        prob += t[k, j] - t[i, j] >= P[i][j] - M * (1 - y[i, k, j])
 
 # Bir işin makineler arası sırası: t_i,j+1 >= t_i,j (+ p_i,j)
-for i in range(n_jobs):
-    for j in range(n_mach - 1):
-        prob += t[i, j + 1] >= t[i, j] + rhs(i, j)
+#for i in range(n_jobs):
+#    for j in range(n_mach - 1):
+#        prob += t[i, j + 1] >= t[i, j] + rhs(i, j)
 
 # Makespan
-for i in range(n_jobs):
-    prob += cmax >= t[i, n_mach - 1] + P[i][n_mach - 1]
+#for i in range(n_jobs):
+#    prob += cmax >= t[i, n_mach - 1] + P[i][n_mach - 1]
 
-prob.solve(pulp.PULP_CBC_CMD(msg=0))
+#prob.solve(pulp.PULP_CBC_CMD(msg=0))
 
-print("\nDurum:", pulp.LpStatus[prob.status])
-print("Cmax =", pulp.value(cmax))
-for j in range(n_mach):
-    seq = sorted(range(n_jobs), key=lambda i: t[i, j].value())
-    print(f"M{j+1}: " + " -> ".join(
-        f"J{i+1}[{t[i,j].value():.0f}-{t[i,j].value()+P[i][j]:.0f}]" for i in seq))
+#print("\nDurum:", pulp.LpStatus[prob.status])
+#print("Cmax =", pulp.value(cmax))
+#for j in range(n_mach):
+#    seq = sorted(range(n_jobs), key=lambda i: t[i, j].value())
+#    print(f"M{j+1}: " + " -> ".join(
+#        f"J{i+1}[{t[i,j].value():.0f}-{t[i,j].value()+P[i][j]:.0f}]" for i in seq))
